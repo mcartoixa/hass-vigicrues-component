@@ -1,4 +1,4 @@
-# Vigicrues Integration for Home Assistant
+# Vigicrues for Home Assistant
 [![GitHub Actions](https://img.shields.io/github/actions/workflow/status/mcartoixa/hass-vigicrues-component/build.yml?branch=main)](https://github.com/mcartoixa/hass-vigicrues-component/actions/workflows/build.yml)
 [![Validation](https://img.shields.io/github/actions/workflow/status/mcartoixa/hass-vigicrues-component/validate.yml?branch=main&label=validate)](https://github.com/mcartoixa/hass-vigicrues-component/actions/workflows/validate.yml)
 [![Codecov](https://img.shields.io/codecov/c/gh/mcartoixa/hass-vigicrues-component)](https://app.codecov.io/gh/mcartoixa/hass-vigicrues-component)
@@ -68,3 +68,9 @@ uv run mypy
 # Tests (tests marked `live` call the real Vigicrues service and only run with `-m live`)
 uv run pytest
 ```
+
+## Credits
+
+The icon is [`waves-arrow-up`](https://pictogrammers.com/library/mdi/icon/waves-arrow-up/) from
+[Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), in blue (`#1565C0`).

@@ -15,6 +15,8 @@ dev = [
     "pytest-homeassistant>=2026.12.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.5",
+    # Installed by Home Assistant from manifest.json, but not in the tests: same exact version.
+    "vigicrues-client==0.4.0",
 ]
 
 [tool.uv]
@@ -69,6 +71,11 @@ python_version = "3.14"
 strict = true
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+# Partly annotated, without a py.typed marker: use the annotations it has
+module = ["pytest_homeassistant.*"]
+follow_untyped_imports = true
 
 [tool.pytest]
 # respx's plugin is disabled so that Home Assistant installs its httpx alias first (pytest-homeassistant).

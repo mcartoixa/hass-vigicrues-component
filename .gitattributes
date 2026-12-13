@@ -1,2 +1,5 @@
 # Files read by POSIX tools (bash, git) must keep LF line endings, even in Windows working copies
 *.sh        text eol=lf
+
+# Recorded responses are kept byte for byte as received
+tests/responses/*.json  -text

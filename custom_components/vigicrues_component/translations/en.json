@@ -1,0 +1,14 @@
+{
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "observation_interval": "Observation update interval"
+        },
+        "data_description": {
+          "observation_interval": "How often to get the latest water heights and flow rates of each station. Vigicrues publishes them every 5 minutes at best."
+        }
+      }
+    }
+  }
+}
