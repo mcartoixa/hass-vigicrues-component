@@ -1,0 +1,25 @@
+// For format details, see https://aka.ms/devcontainer.json.
+{
+  "name": "hass-vigicrues-component development container",
+  "dockerComposeFile": [
+    "docker-compose.yml"
+  ],
+  "service": "hass-vigicrues-component",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "charliermarsh.ruff",
+        "EditorConfig.EditorConfig",
+        "ms-python.mypy-type-checker",
+        "ms-python.python"
+      ]
+    }
+  },
+  "remoteUser": "mcartoixa",
+  "workspaceFolder": "/home/mcartoixa/src",
+  "postCreateCommand": "sudo chown mcartoixa ~/src ~/.claude && if [ ! -d \"$HOME/src/.git/\" ]; then cd && git clone -c core.autocrlf=input git@github.com:mcartoixa/hass-vigicrues-component.git src; fi && cd ~/src && git config core.autocrlf input && uv sync --upgrade"
+}

@@ -1,0 +1,87 @@
+# Development environment only: the integration is distributed through HACS, not as a Python package.
+[project]
+name = "hass-vigicrues-component"
+# Required by uv but unused: the integration's version is in custom_components/vigicrues_component/manifest.json.
+version = "0"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+    "homeassistant>=2026.12.0",
+    "mypy>=2.4.1",
+    # Pins homeassistant, pytest and pytest-asyncio: released with each Home Assistant version.
+    "pytest-homeassistant>=2026.12.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.5",
+]
+
+[tool.uv]
+package = false
+# Supply-chain cooldown for development and CI: ignore releases uploaded in the last 7 days, the time
+# it usually takes for a malicious release to be detected and removed. Does not affect users.
+exclude-newer = "7 days"
+
+[tool.ruff]
+cache-dir = ".tmp/ruff-cache"
+
+[tool.ruff.lint]
+select = [
+    "ASYNC", # flake8-async: blocking calls and other pitfalls in async code
+    "B",     # flake8-bugbear: likely bugs and design problems
+    "C4",    # flake8-comprehensions: unnecessary or convoluted comprehensions
+    "D",     # pydocstyle: docstrings on the public API
+    "E",     # pycodestyle errors
+    "F",     # Pyflakes: unused imports, undefined names...
+    "I",     # isort: import sorting
+    "N",     # pep8-naming
+    "PT",    # flake8-pytest-style
+    "RUF",   # Ruff-specific rules
+    "SIM",   # flake8-simplify
+    "UP",    # pyupgrade: modern syntax for the minimum Python version
+    "W",     # pycodestyle warnings
+]
+ignore = [
+    "D105", # Magic methods (__aenter__, __repr__...) have well-known meanings
+    "D107", # __init__ arguments are documented in the class docstring (Google style)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+# Mypy resolves relative paths from the current directory: anchor them to this file's directory.
+cache_dir = "$MYPY_CONFIG_FILE_DIR/.tmp/mypy-cache"
+files = ["$MYPY_CONFIG_FILE_DIR/custom_components", "$MYPY_CONFIG_FILE_DIR/tests"]
+# custom_components is a namespace package (no __init__.py): name modules from the project root,
+# as Home Assistant and the tests import them (custom_components.vigicrues_component).
+explicit_package_bases = true
+mypy_path = "$MYPY_CONFIG_FILE_DIR"
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[tool.pytest]
+# respx's plugin is disabled so that Home Assistant installs its httpx alias first (pytest-homeassistant).
+addopts = ["--import-mode=importlib", "-m", "not live", "-p", "no:respx"]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+cache_dir = ".tmp/pytest-cache"
+# Warnings raised by Home Assistant itself are ignored as in Home Assistant core's own configuration.
+filterwarnings = [
+    "error",
+    # Home Assistant overwrites web.Application to pass a custom default argument to _make_request
+    "ignore:Inheritance class HomeAssistantApplication from web.Application is discouraged:DeprecationWarning",
+    # https://github.com/litl/backoff/pull/220 (archived; imported by Home Assistant's frontend)
+    "ignore:'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16:DeprecationWarning:(backoff._decorator|backoff._async)",
+]
+markers = [
+    "live: calls the real Vigicrues service (deselected by default, run with `-m live`)",
+]
+# Home Assistant imports custom integrations from the custom_components package of the project root.
+pythonpath = ["."]
+strict = true
+testpaths = ["tests"]

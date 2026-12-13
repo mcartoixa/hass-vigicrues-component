@@ -1,0 +1,9 @@
+{
+  "domain": "vigicrues_component",
+  "name": "Vigicrues Integration",
+  "codeowners": ["@mcartoixa"],
+  "documentation": "https://github.com/mcartoixa/hass-vigicrues-component",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/mcartoixa/hass-vigicrues-component/issues",
+  "version": "0.1.0.dev0"
+}

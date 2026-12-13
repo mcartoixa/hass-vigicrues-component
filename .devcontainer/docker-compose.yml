@@ -1,0 +1,18 @@
+services:
+  hass-vigicrues-component:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    user: mcartoixa
+    environment:
+      CLAUDE_CONFIG_DIR: /home/mcartoixa/.claude
+    volumes:
+      - workspace:/home/mcartoixa/src
+      - claude:/home/mcartoixa/.claude
+      - ${HOME:-${USERPROFILE}}/.claude/CLAUDE.md:/home/mcartoixa/.claude/CLAUDE.md:ro
+      - ..:/home/mcartoixa/mnt
+    working_dir: /home/mcartoixa/src
+    command: /bin/sh -c "while sleep 1000; do :; done"
+volumes:
+  workspace:
+  claude:
