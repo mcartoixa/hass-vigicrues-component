@@ -12,5 +12,6 @@
     "**/.tmp/*/**": true,
     "**/.venv/*/**": true
   },
-  "mypy-type-checker.importStrategy": "fromEnvironment"
+  "mypy-type-checker.importStrategy": "fromEnvironment",
+  "python.testing.pytestEnabled": true
 }

@@ -1,4 +1,2 @@
-###############################################################################
-# Set default behavior to automatically normalize line endings.
-###############################################################################
-* text=auto
+# Files read by POSIX tools (bash, git) must keep LF line endings, even in Windows working copies
+*.sh        text eol=lf

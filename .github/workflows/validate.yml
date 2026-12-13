@@ -1,0 +1,31 @@
+name: validate
+
+# Also scheduled: the validations run the latest versions of HACS and Home Assistant (the tags below
+# only pin the actions, not the images they run), which may reject what was accepted before.
+on:
+  push:
+  schedule:
+  - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    runs-on: ubuntu-24.04
+    steps:
+    - name: HACS validation
+      uses: hacs/action@22.5.0
+      with:
+        category: integration
+        # No brand images until the integration has its icon
+        ignore: brands
+
+  hassfest:
+    runs-on: ubuntu-24.04
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+    - name: Home Assistant validation
+      uses: home-assistant/actions/hassfest@2026.11.0

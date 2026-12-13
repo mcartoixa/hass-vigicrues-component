@@ -21,5 +21,5 @@
   },
   "remoteUser": "mcartoixa",
   "workspaceFolder": "/home/mcartoixa/src",
-  "postCreateCommand": "sudo chown mcartoixa ~/src ~/.claude && if [ ! -d \"$HOME/src/.git/\" ]; then cd && git clone -c core.autocrlf=input git@github.com:mcartoixa/hass-vigicrues-component.git src; fi && cd ~/src && git config core.autocrlf input && uv sync --upgrade"
+  "postCreateCommand": "sudo chown mcartoixa ~/src ~/.claude && if [ ! -d \"$HOME/src/.git/\" ]; then cd && git clone -c core.autocrlf=input git@github.com:mcartoixa/hass-vigicrues-component.git src; fi && cd ~/src && git config core.autocrlf input"
 }

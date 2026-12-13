@@ -8,7 +8,9 @@ requires-python = ">=3.14.2"
 [dependency-groups]
 dev = [
     "homeassistant>=2026.12.0",
+    "invoke>=3.0.3",
     "mypy>=2.4.1",
+    "pygount>=3.2.0",
     # Pins homeassistant, pytest and pytest-asyncio: released with each Home Assistant version.
     "pytest-homeassistant>=2026.12.0",
     "pytest-cov>=7.1.0",
@@ -54,7 +56,11 @@ convention = "google"
 [tool.mypy]
 # Mypy resolves relative paths from the current directory: anchor them to this file's directory.
 cache_dir = "$MYPY_CONFIG_FILE_DIR/.tmp/mypy-cache"
-files = ["$MYPY_CONFIG_FILE_DIR/custom_components", "$MYPY_CONFIG_FILE_DIR/tests"]
+files = [
+    "$MYPY_CONFIG_FILE_DIR/custom_components",
+    "$MYPY_CONFIG_FILE_DIR/tests",
+    "$MYPY_CONFIG_FILE_DIR/tasks.py",
+]
 # custom_components is a namespace package (no __init__.py): name modules from the project root,
 # as Home Assistant and the tests import them (custom_components.vigicrues_component).
 explicit_package_bases = true
@@ -85,3 +91,10 @@ markers = [
 pythonpath = ["."]
 strict = true
 testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+# Relative to the current directory (the project root for the build, uv and IDEs). The build
+# sets the same location with COVERAGE_FILE, which takes precedence.
+data_file = "tmp/tst/.coverage"
+source_pkgs = ["custom_components.vigicrues_component"]
