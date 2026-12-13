@@ -87,7 +87,7 @@ rules:
   entity-disabled-by-default: done
   entity-translations: done
   exception-translations: todo
-  icon-translations: todo
+  icon-translations: done
   reconfiguration-flow:
     status: exempt
     comment: The entry has no settings; a station is its code, removed and added again to change it.

@@ -7,6 +7,7 @@ from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.icon import async_get_icons
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant.common import async_fire_time_changed
 from vigicrues_client import Quantity
@@ -24,6 +25,7 @@ from .support import (
 )
 
 VERDUN_HEIGHT = "sensor.verdun_he_meuse_height"
+VERDUN_FLOW = "sensor.verdun_he_meuse_flow_rate"
 
 
 async def test_height_sensor_shows_latest_height_and_its_time(
@@ -63,6 +65,26 @@ async def test_height_sensor_belongs_to_station_device(
     )
     assert device is not None
     assert entity.device_id == device.id
+
+
+@pytest.mark.parametrize(
+    ("entity_id", "icon"),
+    [(VERDUN_HEIGHT, "mdi:waves-arrow-up"), (VERDUN_FLOW, "mdi:waves-arrow-right")],
+)
+async def test_sensors_have_water_icons(
+    hass: HomeAssistant,
+    serve: Serve,
+    entity_registry: er.EntityRegistry,
+    entity_id: str,
+    icon: str,
+) -> None:
+    await serve(VERDUN.routes)
+    await set_up_entry(hass, [VERDUN.subentry])
+
+    entity = entity_registry.async_get(entity_id)
+    assert entity is not None
+    icons = await async_get_icons(hass, "entity", [DOMAIN])
+    assert icons[DOMAIN]["sensor"][entity.translation_key]["default"] == icon
 
 
 async def test_height_sensor_is_available_until_latest_height_is_6_hours_old(

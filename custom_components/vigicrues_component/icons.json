@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "flow": {
+        "default": "mdi:waves-arrow-right"
+      },
+      "height": {
+        "default": "mdi:waves-arrow-up"
+      }
+    }
+  }
+}
