@@ -22,7 +22,8 @@ RUN addgroup --gid $USER_GID $USERNAME \
   && echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 USER $USERNAME
-RUN echo "PS1='\${debian_chroot:+(\$debian_chroot)}🐳 \[\\\\033[1;32m\]\u\[\\\\033[0m\]:\[\\\\033[1;34m\]\w\[\\\\033[0m\]|\[\\\\033[38;5;221m\] v\$(python3 --version | awk \"{ print \\\$2 }\")\[\\\\033[0m\]\$\[\\\\033[40;36m\]\$(git rev-parse --abbrev-ref HEAD 2>/dev/null)\[\\\\033[0m\]> '" >> ~/.bashrc \
+RUN echo "export PROMPT_COMMAND=\"history -a; history -c; history -r; \$PROMPT_COMMAND\"" >> ~/.bashrc \
+  && echo "PS1='\${debian_chroot:+(\$debian_chroot)}🐳 \[\\\\033[1;32m\]\u\[\\\\033[0m\]:\[\\\\033[1;34m\]\w\[\\\\033[0m\]|\[\\\\033[38;5;221m\] v\$(python3 --version | awk \"{ print \\\$2 }\")\[\\\\033[0m\]\$\[\\\\033[40;36m\]\$(git rev-parse --abbrev-ref HEAD 2>/dev/null)\[\\\\033[0m\]> '" >> ~/.bashrc \
   && mkdir -p ~/.claude ~/mnt ~/src
 WORKDIR /home/$USERNAME/mnt
 

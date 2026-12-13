@@ -2,4 +2,5 @@
 *.sh        text eol=lf
 
 # Recorded responses are kept byte for byte as received
+tests/responses/*.html  -text
 tests/responses/*.json  -text

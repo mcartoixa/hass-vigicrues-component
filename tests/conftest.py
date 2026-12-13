@@ -1,13 +1,20 @@
+import asyncio
+import math
+import socket
 from collections.abc import AsyncIterator, Mapping
 from contextlib import AsyncExitStack
 
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
+from freezegun.api import FrozenDateTimeFactory
 
 import custom_components.vigicrues_component as component
 
 from .support import Request, Response, Serve
+
+# Captured before any test restricts sockets, as Home Assistant's test plugin does.
+_real_connect = socket.socket.connect
 
 
 @pytest.fixture
@@ -36,8 +43,36 @@ async def serve(
 
             app = web.Application()
             app.router.add_get("/{path:.*}", handler)
-            server = await stack.enter_async_context(TestServer(app))
+            server = TestServer(app)
+            # No access log: it fails on the local time of freezegun (no UTC offset).
+            await server.start_server(access_log=None)
+            await stack.enter_async_context(server)
             monkeypatch.setattr(component, "VIGICRUES_URL", str(server.make_url("/")))
             return requests
 
         yield start
+
+
+@pytest.fixture
+async def freezer(freezer: FrozenDateTimeFactory) -> FrozenDateTimeFactory:
+    """Freeze the time, as the fixture of pytest-freezer.
+
+    The event loop of the tests runs in debug mode: it would log the steps during
+    which a test moves the time as slow ones.
+    """
+    asyncio.get_running_loop().slow_callback_duration = math.inf
+    return freezer
+
+
+@pytest.fixture
+def vigicrues_network(
+    monkeypatch: pytest.MonkeyPatch,
+    socket_enabled: None,
+    disable_mock_zeroconf_resolver: None,
+) -> None:
+    """Let a test marked `live` reach the real Vigicrues service.
+
+    Home Assistant's test plugin only allows connections to 127.0.0.1, and gives
+    the HTTP sessions a DNS resolver created on another event loop.
+    """
+    monkeypatch.setattr(socket.socket, "connect", _real_connect)

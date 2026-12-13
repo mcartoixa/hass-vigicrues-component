@@ -43,7 +43,7 @@ the file first if it does not exist, or Docker creates a directory in its place.
 | `clean` | Removes the virtual environment (`.venv/`, recreated right away) and the build outputs (`tmp/`) |
 | `compile` | Formatting, lint and type checks |
 | `test` | `compile`, then the tests with coverage (JUnit, Cobertura and HTML reports in `tmp/`) |
-| `test-live` | The tests that call the real Vigicrues service (marked `live`, excluded from `test`) |
+| `test-live` | The tests that call the real Vigicrues service (marked `live`, excluded from `test`); also run weekly and on demand by the `test-live` GitHub workflow |
 | `analyze` | Lines of code (`tmp/cloc-results.xml`) |
 | `package` | Zip of the integration's folder in `tmp/out/bin/` (`vigicrues_component.zip`), to attach to the GitHub release |
 | `build` (default) | `compile`, `test` and `analyze` |

@@ -1,4 +1,62 @@
 {
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Vigicrues is already configured: add stations to the existing entry."
+    }
+  },
+  "config_subentries": {
+    "station": {
+      "abort": {
+        "already_configured": "This station is already configured.",
+        "entry_not_loaded": "Stations cannot be added while the integration is not loaded."
+      },
+      "entry_type": "Station",
+      "error": {
+        "cannot_connect": "Failed to connect to Vigicrues. Please try again later.",
+        "unknown_station": "Vigicrues does not know this station code."
+      },
+      "initiate_flow": {
+        "user": "Add station"
+      },
+      "step": {
+        "user": {
+          "data": {
+            "station": "Station code"
+          },
+          "data_description": {
+            "station": "Code of the hydrometric station, e.g. E540031001: it ends the address of the station's page on the Vigicrues web site."
+          },
+          "title": "Add a station"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "flow": {
+        "name": "Flow rate",
+        "state_attributes": {
+          "observation_time": {
+            "name": "Observation time"
+          }
+        }
+      },
+      "height": {
+        "name": "Height",
+        "state_attributes": {
+          "observation_time": {
+            "name": "Observation time"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "unknown_station": {
+      "title": "Unknown station {code}",
+      "description": "Vigicrues no longer knows the station {station} ({code}): its sensors stay unavailable. Remove the station from the Vigicrues Integration, then add its replacement if Vigicrues has one."
+    }
+  },
   "options": {
     "step": {
       "init": {

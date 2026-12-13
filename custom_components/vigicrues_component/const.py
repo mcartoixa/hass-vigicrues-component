@@ -1,5 +1,6 @@
 """Constants of the Vigicrues Integration."""
 
+from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "vigicrues_component"
@@ -13,9 +14,17 @@ REQUEST_SPACING: Final = 3.0
 Vigicrues answers HTTP 429 (too many requests) after a burst of about 10 requests.
 """
 
+SUBENTRY_TYPE_STATION: Final = "station"
+"""Subentry of a hydrometric station."""
+CONF_STATION: Final = "station"
+"""Station subentry: code of the hydrometric station, e.g. `"E540031001"`."""
+
 CONF_OBSERVATION_INTERVAL: Final = "observation_interval"
 """Option: time between two updates of the observations of each station, in minutes."""
 DEFAULT_OBSERVATION_INTERVAL: Final = 15
 MIN_OBSERVATION_INTERVAL: Final = 5
 """Vigicrues publishes an observation every 5 minutes at best."""
 MAX_OBSERVATION_INTERVAL: Final = 60
+
+OBSERVATION_MAX_AGE: Final = timedelta(hours=6)
+"""Age of the latest observation after which station sensors are unavailable."""

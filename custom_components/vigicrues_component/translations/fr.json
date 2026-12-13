@@ -1,4 +1,62 @@
 {
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Vigicrues est déjà configuré : ajoutez les stations à l'entrée existante."
+    }
+  },
+  "config_subentries": {
+    "station": {
+      "abort": {
+        "already_configured": "Cette station est déjà configurée.",
+        "entry_not_loaded": "Impossible d'ajouter une station tant que l'intégration n'est pas chargée."
+      },
+      "entry_type": "Station",
+      "error": {
+        "cannot_connect": "Échec de connexion à Vigicrues. Veuillez réessayer plus tard.",
+        "unknown_station": "Vigicrues ne connaît pas ce code de station."
+      },
+      "initiate_flow": {
+        "user": "Ajouter une station"
+      },
+      "step": {
+        "user": {
+          "data": {
+            "station": "Code de la station"
+          },
+          "data_description": {
+            "station": "Code de la station hydrométrique, par exemple E540031001 : il termine l'adresse de la page de la station sur le site de Vigicrues."
+          },
+          "title": "Ajouter une station"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "flow": {
+        "name": "Débit",
+        "state_attributes": {
+          "observation_time": {
+            "name": "Heure de l'observation"
+          }
+        }
+      },
+      "height": {
+        "name": "Hauteur",
+        "state_attributes": {
+          "observation_time": {
+            "name": "Heure de l'observation"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "unknown_station": {
+      "title": "Station {code} inconnue",
+      "description": "Vigicrues ne connaît plus la station {station} ({code}) : ses capteurs restent indisponibles. Supprimez la station de l'intégration Vigicrues, puis ajoutez celle qui la remplace si Vigicrues en propose une."
+    }
+  },
   "options": {
     "step": {
       "init": {
