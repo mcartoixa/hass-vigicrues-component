@@ -6,6 +6,15 @@
       },
       "height": {
         "default": "mdi:waves-arrow-up"
+      },
+      "vigilance": {
+        "default": "mdi:water-alert",
+        "state": {
+          "green": "mdi:check-circle-outline",
+          "yellow": "mdi:alert-outline",
+          "orange": "mdi:alert",
+          "red": "mdi:home-flood"
+        }
       }
     }
   }

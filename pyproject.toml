@@ -16,7 +16,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.5",
     # Installed by Home Assistant from manifest.json, but not in the tests: same exact version.
-    "vigicrues-client==0.4.0",
+    "vigicrues-client==0.5.0",
 ]
 
 [tool.uv]
@@ -24,6 +24,9 @@ package = false
 # Supply-chain cooldown for development and CI: ignore releases uploaded in the last 7 days, the time
 # it usually takes for a malicious release to be detected and removed. Does not affect users.
 exclude-newer = "7 days"
+# Exception for vigicrues-client 0.5.0 (uploaded 2026-12-13 19:24 UTC, needed by the vigilance): its
+# releases are admitted up to that time only. Remove once it is 7 days old (2026-12-20).
+exclude-newer-package = { vigicrues-client = "2026-12-13T19:25:00Z" }
 
 [tool.ruff]
 cache-dir = ".tmp/ruff-cache"

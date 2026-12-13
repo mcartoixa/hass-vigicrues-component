@@ -1,0 +1,79 @@
+{
+    "CdStationHydro": "U234503001",
+    "LbStationHydro": "Belfort",
+    "LbCoursEau": "Savoureuse",
+    "CdStationHydroAncienRef": "0",
+    "CoordStationHydro": {
+        "CoordXStationHydro": "989649",
+        "CoordYStationHydro": "6733780"
+    },
+    "CdCommune": "90010",
+    "Evenement": [],
+    "VigilanceCrues": {
+        "StationPrevision": true,
+        "Photo": "t",
+        "ZoomInitial": "3",
+        "PereBoitEntVigiCru": {
+            "CdEntVigiCru": "18",
+            "Link": "services/bulletin.json?CdEntVigiCru=18"
+        },
+        "CruesHistoriques": [
+            {
+                "LbUsuel": "Crue de février 1990",
+                "ValHauteur": 2.36,
+                "ValDebit": 209
+            },
+            {
+                "LbUsuel": "Crue du 05/01/2018",
+                "ValHauteur": 1.49,
+                "ValDebit": 120
+            },
+            {
+                "LbUsuel": "Crue du 14/11/2023",
+                "ValHauteur": 1.16,
+                "ValDebit": 72
+            }
+        ],
+        "StationsBassin": [
+            {
+                "CdStationHydro": "U234542001",
+                "LbStationHydro": "Lachapelle-sous-Chaux",
+                "LbCoursEau": "Rhôme",
+                "idspc": "18",
+                "Link": "services/station.json?CdStationHydro=U234542001"
+            },
+            {
+                "CdStationHydro": "U234583001",
+                "LbStationHydro": "Rougegoutte",
+                "LbCoursEau": "Rosemontoise",
+                "idspc": "18",
+                "Link": "services/station.json?CdStationHydro=U234583001"
+            },
+            {
+                "CdStationHydro": "U234502001",
+                "LbStationHydro": "Giromagny",
+                "LbCoursEau": "Savoureuse",
+                "idspc": "18",
+                "Link": "services/station.json?CdStationHydro=U234502001"
+            },
+            {
+                "CdStationHydro": "U234504001",
+                "LbStationHydro": "Vieux-Charmont",
+                "LbCoursEau": "Savoureuse",
+                "idspc": "18",
+                "Link": "services/station.json?CdStationHydro=U234504001"
+            }
+        ],
+        "FluxDonnees": {
+            "Observations": {
+                "Hauteurs": "services/observations.json/index.php?CdStationHydro=U234503001\u0026FormatDate=iso",
+                "Debits": "services/observations.json/index.php?CdStationHydro=U234503001\u0026FormatDate=iso\u0026GrdSerie=Q"
+            },
+            "Previsions": {
+                "Hauteurs": "services/previsions.json/index.php?CdStationHydro=U234503001\u0026FormatDate=iso",
+                "Debits": "services/previsions.json/index.php?CdStationHydro=U234503001\u0026FormatDate=iso\u0026GrdSimul=Q"
+            }
+        }
+    },
+    "VersionFlux": "Beta 0.3k"
+}

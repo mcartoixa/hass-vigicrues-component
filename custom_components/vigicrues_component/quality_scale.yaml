@@ -70,7 +70,9 @@ rules:
   docs-examples: todo
   docs-known-limitations:
     status: done
-    comment: Undocumented Vigicrues services, flow rates not measured everywhere, stale observations.
+    comment: >-
+      Undocumented Vigicrues services, flow rates not measured everywhere, stale observations,
+      stations in no river section.
   docs-supported-devices:
     status: exempt
     comment: Stations are services, not physical devices.

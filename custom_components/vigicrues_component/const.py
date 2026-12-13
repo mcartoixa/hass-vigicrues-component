@@ -28,3 +28,6 @@ MAX_OBSERVATION_INTERVAL: Final = 60
 
 OBSERVATION_MAX_AGE: Final = timedelta(hours=6)
 """Age of the latest observation after which station sensors are unavailable."""
+
+VIGILANCE_INTERVAL: Final = timedelta(minutes=60)
+"""Time between two updates of the vigilance: bulletins change a few times a day."""

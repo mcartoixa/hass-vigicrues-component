@@ -16,7 +16,7 @@ from homeassistant.loader import async_get_integration
 from pytest_homeassistant.common import async_fire_time_changed
 
 import custom_components.vigicrues_component as component
-from custom_components.vigicrues_component.const import DOMAIN, REQUEST_SPACING
+from custom_components.vigicrues_component.const import DOMAIN
 
 from .support import (
     BRIMEUX,
@@ -25,6 +25,7 @@ from .support import (
     Response,
     Serve,
     add_entry,
+    observation_requests,
     recorded,
     set_up_entry,
 )
@@ -36,6 +37,13 @@ MANIFEST_PATH = Path(component.__file__).parent / "manifest.json"
 
 OUTAGE = Response(500, "text/html", recorded("station_unknown.html"))
 """Page sent by Vigicrues with HTTP 500 during an outage (and for unknown stations)."""
+
+SPACING = 0.5
+"""Spacing of the requests for the tests that need one: shorter than the real one."""
+
+
+def _space_requests(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(component, "REQUEST_SPACING", SPACING)
 
 
 async def test_integration_is_loaded_as_custom_integration(hass: HomeAssistant) -> None:
@@ -115,19 +123,23 @@ async def test_setup_entry_creates_a_device_per_station(
 
 
 async def test_setup_entry_spaces_out_requests_of_stations(
-    hass: HomeAssistant, serve: Serve
+    hass: HomeAssistant, serve: Serve, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    _space_requests(monkeypatch)
     await serve(BRIMEUX.routes | VERDUN.routes)
     start = hass.loop.time()
 
     await set_up_entry(hass, [BRIMEUX.subentry, VERDUN.subentry])
 
-    assert hass.loop.time() - start >= REQUEST_SPACING - CLOCK_RESOLUTION
+    # 6 calls of the client: observations and river section of each station,
+    # vigilance of each river section.
+    assert hass.loop.time() - start >= 5 * SPACING - CLOCK_RESOLUTION
 
 
 async def test_setup_entry_does_not_wait_for_other_stations(
-    hass: HomeAssistant, serve: Serve
+    hass: HomeAssistant, serve: Serve, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    _space_requests(monkeypatch)
     requests = await serve(BRIMEUX.routes | VERDUN.routes)
     entry = add_entry(hass, [BRIMEUX.subentry, VERDUN.subentry])
 
@@ -139,7 +151,7 @@ async def test_setup_entry_does_not_wait_for_other_stations(
     ]
 
     await hass.async_block_till_done(wait_background_tasks=True)
-    assert [request.path_qs for request in requests] == [
+    assert observation_requests(requests) == [
         OBSERVATIONS_PATH.format(code="E540031001"),
         OBSERVATIONS_PATH.format(code="O262002001"),
     ]
@@ -219,7 +231,9 @@ async def test_station_failing_at_setup_does_not_affect_other_ones(
     serve: Serve,
     freezer: FrozenDateTimeFactory,
     caplog: pytest.LogCaptureFixture,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    _space_requests(monkeypatch)
     freezer.move_to(BRIMEUX.latest_time)
     requests = await serve(
         BRIMEUX.routes
@@ -278,7 +292,7 @@ async def test_removed_station_loses_its_device(
     )
 
     assert hass.config_entries.async_remove_subentry(entry, removed)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
 
     devices = dr.async_entries_for_config_entry(device_registry, entry.entry_id)
     assert [device.identifiers for device in devices] == [{(DOMAIN, "O262002001")}]

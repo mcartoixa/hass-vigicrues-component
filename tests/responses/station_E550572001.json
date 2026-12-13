@@ -1,0 +1,30 @@
+{
+    "CdStationHydro": "E550572001",
+    "LbStationHydro": "Dompierre-sur-Authie",
+    "LbCoursEau": "Authie",
+    "CdStationHydroAncienRef": "0",
+    "CoordStationHydro": {
+        "CoordXStationHydro": "622851",
+        "CoordYStationHydro": "7023491"
+    },
+    "CdCommune": "80248",
+    "Evenement": [],
+    "VigilanceCrues": {
+        "StationPrevision": false,
+        "Photo": "f",
+        "ZoomInitial": "3",
+        "PereBoitEntVigiCru": {
+            "CdEntVigiCru": "29",
+            "Link": "services/bulletin.json?CdEntVigiCru=29"
+        },
+        "CruesHistoriques": [],
+        "StationsBassin": [],
+        "FluxDonnees": {
+            "Observations": {
+                "Hauteurs": "services/observations.json/index.php?CdStationHydro=E550572001\u0026FormatDate=iso",
+                "Debits": "services/observations.json/index.php?CdStationHydro=E550572001\u0026FormatDate=iso\u0026GrdSerie=Q"
+            }
+        }
+    },
+    "VersionFlux": "Beta 0.3k"
+}

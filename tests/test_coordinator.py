@@ -7,7 +7,6 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
-from pytest_homeassistant.common import async_fire_time_changed
 
 from custom_components.vigicrues_component.const import (
     CONF_OBSERVATION_INTERVAL,
@@ -20,6 +19,7 @@ from .support import (
     Request,
     Response,
     Serve,
+    move_time,
     recorded,
     recorded_json,
     set_up_entry,
@@ -30,15 +30,6 @@ BRIMEUX_HEIGHT = "sensor.brimeux_canche_height"
 BRIMEUX_OBSERVATIONS = OBSERVATIONS_PATH.format(code="E540031001")
 UNKNOWN = station_subentry("X000000000", "Ancienne station (Rivière)")
 UNKNOWN_ISSUE = "unknown_station_X000000000"
-
-
-async def _move_time(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, delta: timedelta
-) -> None:
-    freezer.tick(delta)
-    async_fire_time_changed(hass)
-    # Coordinators refresh in background tasks.
-    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 def _observation_requests(requests: list[Request]) -> int:
@@ -71,10 +62,10 @@ async def test_observations_are_updated_at_interval(
     requests = await serve(BRIMEUX.routes)
     await set_up_entry(hass, [BRIMEUX.subentry], options)
 
-    await _move_time(hass, freezer, interval - timedelta(minutes=1))
+    await move_time(hass, freezer, interval - timedelta(minutes=1))
     assert _observation_requests(requests) == 1
 
-    await _move_time(hass, freezer, timedelta(minutes=1))
+    await move_time(hass, freezer, timedelta(minutes=1))
     assert _observation_requests(requests) == 2
 
 
@@ -93,10 +84,10 @@ async def test_changed_interval_applies_to_observations(
     # The entry was reloaded: observations requested again.
     assert _observation_requests(requests) == 2
 
-    await _move_time(hass, freezer, timedelta(minutes=29))
+    await move_time(hass, freezer, timedelta(minutes=29))
     assert _observation_requests(requests) == 2
 
-    await _move_time(hass, freezer, timedelta(minutes=1))
+    await move_time(hass, freezer, timedelta(minutes=1))
     assert _observation_requests(requests) == 3
 
 
@@ -129,7 +120,7 @@ async def test_sensor_is_unavailable_while_vigicrues_fails(
     await set_up_entry(hass, [BRIMEUX.subentry])
 
     routes[BRIMEUX_OBSERVATIONS] = response
-    await _move_time(hass, freezer, timedelta(minutes=15))
+    await move_time(hass, freezer, timedelta(minutes=15))
     assert _height_state(hass) == STATE_UNAVAILABLE
     assert [
         (record.levelno, record.getMessage())
@@ -145,12 +136,10 @@ async def test_sensor_is_unavailable_while_vigicrues_fails(
     ]
 
     routes[BRIMEUX_OBSERVATIONS] = BRIMEUX.routes[BRIMEUX_OBSERVATIONS]
-    await _move_time(hass, freezer, timedelta(minutes=15))
+    await move_time(hass, freezer, timedelta(minutes=15))
     assert _height_state(hass) == str(BRIMEUX.latest_height)
 
 
-# Time goes on: the request of the second station waits for the spacing to pass.
-@pytest.mark.freeze_time(tick=True)
 async def test_unknown_station_raises_issue_without_affecting_other_stations(
     hass: HomeAssistant,
     serve: Serve,
@@ -200,7 +189,7 @@ async def test_issue_is_removed_when_station_is_known_again(
     assert issue_registry.async_get_issue(DOMAIN, "unknown_station_E540031001")
 
     routes[BRIMEUX_OBSERVATIONS] = BRIMEUX.routes[BRIMEUX_OBSERVATIONS]
-    await _move_time(hass, freezer, timedelta(minutes=15))
+    await move_time(hass, freezer, timedelta(minutes=15))
 
     assert issue_registry.async_get_issue(DOMAIN, "unknown_station_E540031001") is None
     assert _height_state(hass) == str(BRIMEUX.latest_height)

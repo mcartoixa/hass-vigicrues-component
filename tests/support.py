@@ -1,13 +1,14 @@
 """Helpers for the tests: config entries, recorded Vigicrues responses, local server."""
 
 from collections.abc import Awaitable, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, NamedTuple, Protocol
 
+from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigSubentryData
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.vigicrues_component.const import (
     CONF_STATION,
@@ -27,6 +28,16 @@ FLOWS_PATH = (
     "/services/observations.json?CdStationHydro={code}&GrdSerie=Q&FormatDate=iso"
 )
 """Request of the flow rates observed at a station."""
+TERRITORY_RIVER_SECTIONS_PATH = (
+    "/services/v1.1/TronEntVigiCru.json?CdEntVigiCru={territory}&TypEntVigiCru=5"
+)
+"""Request of the river sections of a territory, with their stations."""
+RIVER_SECTION_PATH = (
+    "/services/v1.1/TronEntVigiCru.json?CdEntVigiCru={section}&TypEntVigiCru=8"
+)
+"""Request of a river section, with its territory."""
+BULLETIN_PATH = "/bulletin_local/{territory}"
+"""Request of the vigilance bulletin of a territory."""
 
 
 def station_subentry(code: str, title: str) -> ConfigSubentryData:
@@ -68,6 +79,16 @@ async def set_up_entry(
     return entry
 
 
+async def move_time(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, delta: timedelta
+) -> None:
+    """Move the frozen time, then wait for the updates that were due."""
+    freezer.tick(delta)
+    async_fire_time_changed(hass)
+    # Coordinators refresh in background tasks.
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+
 def recorded(file: str) -> bytes:
     """Return the body of a recorded response."""
     return (RESPONSES_PATH / file).read_bytes()
@@ -76,6 +97,46 @@ def recorded(file: str) -> bytes:
 def recorded_json(file: str) -> Response:
     """Return a recorded JSON response, served with HTTP 200."""
     return Response(200, "application/json", recorded(file))
+
+
+def recorded_html(file: str) -> Response:
+    """Return a recorded HTML page, served with HTTP 200 as UTF-8."""
+    return Response(200, "text/html; charset=UTF-8", recorded(file))
+
+
+def station_routes(code: str, observations: str) -> dict[str, Response]:
+    """Return the recorded responses of the details and heights of a station."""
+    return {
+        STATION_PATH.format(code=code): recorded_json(f"station_{code}.json"),
+        OBSERVATIONS_PATH.format(code=code): recorded_json(observations),
+    }
+
+
+def vigilance_routes(territory: str, section: str) -> dict[str, Response]:
+    """Return the recorded responses of the vigilance of a river section.
+
+    With the river sections of its territory, to look up the sections of stations.
+    """
+    return {
+        TERRITORY_RIVER_SECTIONS_PATH.format(territory=territory): recorded_json(
+            f"TronEntVigiCru_territory_{territory}.json"
+        ),
+        RIVER_SECTION_PATH.format(section=section): recorded_json(
+            f"TronEntVigiCru_{section}.json"
+        ),
+        BULLETIN_PATH.format(territory=territory): recorded_html(
+            f"bulletin_local_{territory}.html"
+        ),
+    }
+
+
+def observation_requests(requests: list[Request]) -> list[str]:
+    """Return the path and query string of the requests of observations."""
+    return [
+        request.path_qs
+        for request in requests
+        if request.path_qs.startswith("/services/observations.json?")
+    ]
 
 
 class Response(NamedTuple):
@@ -108,7 +169,7 @@ class Serve(Protocol):
 
 
 class RecordedStation(NamedTuple):
-    """Station whose details or observations were recorded."""
+    """Station whose details, observations and vigilance were recorded."""
 
     subentry: ConfigSubentryData
     routes: dict[str, Response]
@@ -118,35 +179,78 @@ class RecordedStation(NamedTuple):
     latest_height: float
 
 
+UNKNOWN_STATION_ROUTES = {
+    STATION_PATH.format(code="X000000000"): Response(
+        500, "text/html", recorded("station_unknown.html")
+    ),
+    "/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=X000000000&TypEntVigiCru=7": (
+        Response(
+            200,
+            "application/json;charset=UTF-8",
+            recorded("StaEntVigiCru_unknown.json"),
+        )
+    ),
+}
+"""Recorded responses of the details of a station unknown to Vigicrues (X000000000)."""
+
+# River section AP16 (Canche), territory 29: orange in the recorded bulletin.
 BRIMEUX = RecordedStation(
     station_subentry("E540031001", "Brimeux (Canche)"),
-    {
-        STATION_PATH.format(code="E540031001"): recorded_json(
-            "station_E540031001.json"
-        ),
-        OBSERVATIONS_PATH.format(code="E540031001"): recorded_json(
-            "observations_E540031001.json"
-        ),
+    station_routes("E540031001", "observations_E540031001.json")
+    | {
         # Latest: 45.5 at 2026-11-21 18:40 UTC.
         FLOWS_PATH.format(code="E540031001"): recorded_json(
             "observations_E540031001_Q_trimmed.json"
         ),
-    },
+    }
+    | vigilance_routes("29", "AP16"),
     datetime(2026, 12, 13, 13, 20, tzinfo=UTC),
     0.74,
 )
 
+# River section MP18 (Garonne toulousaine), territory 25: no river section of the
+# territory in vigilance in the recorded bulletin.
 VERDUN = RecordedStation(
-    station_subentry("O262002001", "Verdun [HE] (Meuse)"),
-    {
-        OBSERVATIONS_PATH.format(code="O262002001"): recorded_json(
-            "observations_O262002001.json"
-        ),
+    station_subentry("O262002001", "Verdun [HE] (Garonne)"),
+    station_routes("O262002001", "observations_O262002001.json")
+    | {
         # No flow rates.
         FLOWS_PATH.format(code="O262002001"): recorded_json(
             "observations_O262002001_Q.json"
         ),
-    },
+    }
+    | vigilance_routes("25", "MP18"),
     datetime(2026, 11, 21, 18, 45, tzinfo=UTC),
     -0.87,
+)
+
+# River section AP16 (Canche), as Brimeux.
+BEUTIN = RecordedStation(
+    station_subentry("E541000401", "Beutin (Canche)"),
+    station_routes("E541000401", "observations_E541000401_trimmed.json")
+    | vigilance_routes("29", "AP16"),
+    datetime(2026, 12, 13, 4, 0, tzinfo=UTC),
+    0.94,
+)
+
+# River section RS18 (Savoureuse), territory 18: yellow in the recorded bulletin.
+BELFORT = RecordedStation(
+    station_subentry("U234503001", "Belfort (Savoureuse)"),
+    station_routes("U234503001", "observations_U234503001_trimmed.json")
+    | vigilance_routes("18", "RS18"),
+    datetime(2026, 12, 13, 19, 0, tzinfo=UTC),
+    0.44,
+)
+
+# In no river section of territory 29.
+DOMPIERRE = RecordedStation(
+    station_subentry("E550572001", "Dompierre-sur-Authie (Authie)"),
+    station_routes("E550572001", "observations_E550572001_trimmed.json")
+    | {
+        TERRITORY_RIVER_SECTIONS_PATH.format(territory="29"): recorded_json(
+            "TronEntVigiCru_territory_29.json"
+        )
+    },
+    datetime(2026, 12, 13, 18, 0, tzinfo=UTC),
+    0.24,
 )

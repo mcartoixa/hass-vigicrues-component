@@ -1,0 +1,63 @@
+{
+    "Scenario": {
+        "Flux": {
+            "Version": "1",
+            "DateRevision": "2019-07-02T10:00:00"
+        },
+        "CodeScenario": "VIC",
+        "VersionScenario": "1.1",
+        "NomScenario": "Référentiels et données de la vigilance crues métropolitaine",
+        "DateHeureCreationFichier": "2026-12-13T19:33:43+00:00",
+        "Emetteur": "1524"
+    },
+    "ListEntVigiCru": [
+        {
+            "CdEntVigiCru": "RS18",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Savoureuse",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "18",
+                "TypEntVigiCruSuperieur": "5",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=18\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "U234503001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Belfort",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=U234503001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "U234504001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Vieux-Charmont",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=U234504001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "U234583001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Rougegoutte",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=U234583001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "U234542001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Lachapelle-sous-Chaux",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=U234542001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "U234502001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Giromagny",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=U234502001\u0026TypEntVigiCru=7"
+                }
+            ]
+        }
+    ]
+}

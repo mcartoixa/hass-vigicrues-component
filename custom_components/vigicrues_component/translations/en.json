@@ -49,6 +49,38 @@
             "name": "Observation time"
           }
         }
+      },
+      "vigilance": {
+        "name": "Vigilance",
+        "state": {
+          "green": "Green",
+          "yellow": "Yellow",
+          "orange": "Orange",
+          "red": "Red"
+        },
+        "state_attributes": {
+          "comments": {
+            "name": "Comments"
+          },
+          "general_comment": {
+            "name": "General comment"
+          },
+          "next_update_time": {
+            "name": "Next update time"
+          },
+          "publication_time": {
+            "name": "Publication time"
+          },
+          "river_section": {
+            "name": "River section"
+          },
+          "river_section_name": {
+            "name": "River section name"
+          },
+          "situation": {
+            "name": "Situation"
+          }
+        }
       }
     }
   },

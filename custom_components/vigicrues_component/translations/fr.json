@@ -49,6 +49,38 @@
             "name": "Heure de l'observation"
           }
         }
+      },
+      "vigilance": {
+        "name": "Vigilance",
+        "state": {
+          "green": "Vert",
+          "yellow": "Jaune",
+          "orange": "Orange",
+          "red": "Rouge"
+        },
+        "state_attributes": {
+          "comments": {
+            "name": "Commentaires"
+          },
+          "general_comment": {
+            "name": "Commentaire général"
+          },
+          "next_update_time": {
+            "name": "Heure de la prochaine mise à jour"
+          },
+          "publication_time": {
+            "name": "Heure de publication"
+          },
+          "river_section": {
+            "name": "Tronçon"
+          },
+          "river_section_name": {
+            "name": "Nom du tronçon"
+          },
+          "situation": {
+            "name": "Situation"
+          }
+        }
       }
     }
   },

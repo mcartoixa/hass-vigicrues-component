@@ -1,0 +1,1171 @@
+{
+    "Scenario": {
+        "Flux": {
+            "Version": "1",
+            "DateRevision": "2019-07-02T10:00:00"
+        },
+        "CodeScenario": "VIC",
+        "VersionScenario": "1.1",
+        "NomScenario": "Référentiels et données de la vigilance crues métropolitaine",
+        "DateHeureCreationFichier": "2026-12-13T19:33:37+00:00",
+        "Emetteur": "1524"
+    },
+    "ListEntVigiCru": [
+        {
+            "CdEntVigiCru": "AP1",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Sambre",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP1\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "D015850001",
+                    "TypEntVigiCruInferieur": "7",
+                    "LbEntVigiCruInferieur": "Monceau-St-Waast",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D015850001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D016221001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Berlaimont",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D016221001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D019223001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Marpent",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D019223001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D019701001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Maubeuge",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D019701001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D019801101",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Maubeuge [aval écluse]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D019801101\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D019801201",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Louvroil",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D019801201\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP12",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Hem",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP12\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E430601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Guémy",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E430601001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E430602001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Recques-sur-Hem",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E430602001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP13",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Lys amont - Laquette",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP13\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E351121001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Lugy",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E351121001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E351122001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Delettes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E351122001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E351851001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Witternesse",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E351851001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E361121001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Aire-sur-la-Lys",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E361121001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP14",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Lys plaine",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP14\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E363121002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "St-Venant [DREAL]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E363121002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E364121002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Merville [DREAL]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E364121002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E364621001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Robecq",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E364621001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E365851301",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Merville",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E365851301\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E365851401",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "La Bourre à Merville [Pont à Loup]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E365851401\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E367125002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Armentières [Station partenaire VNF]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E367125002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E381126501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bousbecque",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E381126501\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP15",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Lawe - Clarence amont",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP15\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E364628001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Marles-les-Mines",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E364628001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E366060002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bruay",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E366060002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E366600501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Houdain",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E366600501\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E366601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Béthune",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E366601001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP16",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Canche",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP16\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E540031001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Brimeux",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E540031001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E540651001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Hesdin",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E540651001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E540651601",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ligny-sur-Canche",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E540651601\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E540651901",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Teneur",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E540651901\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E541000101",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Estrée",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E541000101\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E541000401",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Beutin",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E541000401\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E541000501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Etaples",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E541000501\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP2",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Helpe mineure",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP2\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "D013701001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Etroeungt",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D013701001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D013702001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Maroilles",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D013702001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D013705001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Fourmies",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D013705001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP3",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Helpe majeure",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP3\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "D015651001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Liessies",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D015651001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D015652001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Taisnières-en-Thiérache",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D015652001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D015656001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Flaumont-Waudrechies",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D015656001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP4",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Solre",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP4\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "D020601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ferrière-La-Grande",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D020601001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "D020602001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Choisies",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=D020602001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP5",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Aa",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP5\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E403000101",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Flandres aval [Station partenaire VNF]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403000101\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E403571003",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Wizernes [Passerelle]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403571003\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E403572001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Fauquembergues",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403572001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E403653001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Lumbres-Bléquin",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403653001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E403653301",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Elnes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403653301\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E403653401",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Blendecques [Station partenaire SmageAa]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E403653401\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP6",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Liane",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP6\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E530021001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Wirwignes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E530021001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E530021301",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Selles [Station partenaire SYMSAGEB]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E530021301\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E531022001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Isques",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E531022001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "AP7",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Somme",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=AP7\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E633095001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Eclusier-Vaux",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E633095001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E635140201",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bray-sur-Somme",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E635140201\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E635142002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ham [Estouilly]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E635142002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E635142602",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "La Somme à Péronne [Amont siphon de Halles]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E635142602\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E638607001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bonnay",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E638607001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E639703002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Querrieu",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E639703002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E640091001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Lamotte-Brebière",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E640091001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E640600202",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Longueau [débit]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E640600202\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E640601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Moreuil",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E640601001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E640603501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "St-Mard",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E640603501\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E640754001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Dommartin",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E640754001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E642601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Plachy-Buyon",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E642601001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E645651601",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Flixecourt [Pont SNCF]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E645651601\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E645651701",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Longpré-Les-Corps-Saints",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E645651701\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E647091003",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Abbeville [Pont ferroviaire]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E647091003\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E648093001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Boismont",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E648093001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E648093401",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Le Scardon à Abbeville",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E648093401\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E649831501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Arry",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E649831501\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA1",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Aisne amont",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA1\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H602102001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Verrières",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H602102001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H610201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Amblaincourt",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H610201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H612201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Varennes-en-Argonne",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H612201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H616201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Chevières",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H616201001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA10",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Aisne ardennaise",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA10\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H620101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Mouron",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H620101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H620102001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Vouziers",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H620102001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H621101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Rilly-sur-Aisne",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H621101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H622101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Givry-sur-Aisne",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H622101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H622102001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Biermes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H622102001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H623302001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ecly",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H623302001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA11",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Aisne Vaux",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA11\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H630101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Asfeld",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H630101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H631302001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Orainville",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H631302001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H632101101",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Berry-au-Bac",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H632101101\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H632101203",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Berry-au-Bac [Débitmètre]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H632101203\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA12",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Oise amont",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA12\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H702101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Hirson [mire historique]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H702101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H703301001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Origny-en-Thiérache",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H703301001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H704102501",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Flavigny",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H704102501\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H705343001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Iron",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H705343001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H706101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Origny-St-Benoite",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H706101001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA13",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Serre",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA13\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H011001201",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Thiernu",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H011001201\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H710202001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Montcornet",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H710202001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H714201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Mortiers",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H714201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H715301204",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Froidmont-Cohartille",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H715301204\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H716201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Pont-à-Bucy [Nouvion-et-Catillon]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H716201001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA14",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Marque",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA14\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E334601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bouvines",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E334601001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "E334602201",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ennevelin",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E334602201\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA15",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Rhonelle",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA15\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "E176601001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Aulnoy-lez-Valenciennes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=E176601001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA5",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Oise moyenne",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA5\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H720101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Condren",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H720101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H730202001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Chavignon",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H730202001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H740101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Sempigny",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H740101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H740382001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Noyon",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H740382001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H741321001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Passel",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H741321001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H742101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Plessis-Brion",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H742101001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA6",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Oise aval isarienne",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA6\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H208000104",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Creil [Station débitmétrique (\u003E2006)]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H208000104\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H742371002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Clairoix",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H742371002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H750101001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Venette",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H750101001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H751301001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Saintines",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H751301001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H751361001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Glaignes",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H751361001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H760201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Nogent-sur-Oise",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H760201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H781301002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Courteuil",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H781301002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H781321001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ver-sur-Launette",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H781321001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA7",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Thérain",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA7\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H770201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Bonnières",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H770201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H771301001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "St-Omer",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H771301001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H773301001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Goincourt",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H773301001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H774201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Beauvais",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H774201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H774202001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Maysel",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H774202001\u0026TypEntVigiCru=7"
+                }
+            ]
+        },
+        {
+            "CdEntVigiCru": "OA9",
+            "TypEntVigiCru": "8",
+            "LbEntVigiCru": "Aisne aval",
+            "CdDistrictEntVigiCru_1": "A renseigner obligatoirement",
+            "DtHrCreatEntVigiCru": "A renseigner obligatoirement",
+            "DtHrMajEntVigiCru": "A renseigner obligatoirement",
+            "StEntVigiCru": "Validé",
+            "CdTCC": "A renseigner obligatoirement",
+            "CdInt": "A renseigner obligatoirement",
+            "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json?CdEntVigiCru=OA9\u0026TypEntVigiCru=8",
+            "aNPlusUn": {
+                "CdEntVigiCruSuperieur": "29",
+                "TypEntVigiCruSuperieur": "5",
+                "LbEntVigiCruSuperieur": "Bassins du Nord",
+                "Link": "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?CdEntVigiCru=29\u0026TypEntVigiCru=5"
+            },
+            "aNMoinsUn": [
+                {
+                    "CdEntVigiCruInferieur": "H643201001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Braine",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H643201001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H650102001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Soissons [Le mail (station US)]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H650102001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H650102002",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Soissons [La passerelle des Anglais (mire historique)]",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H650102002\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H651301001",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Soissons",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H651301001\u0026TypEntVigiCru=7"
+                },
+                {
+                    "CdEntVigiCruInferieur": "H652353201",
+                    "TypEntVigiCruInferieur": "8",
+                    "LbEntVigiCruInferieur": "Ambleny",
+                    "Link": "https://www.vigicrues.gouv.fr/services/v1.1/StaEntVigiCru.json?CdEntVigiCru=H652353201\u0026TypEntVigiCru=7"
+                }
+            ]
+        }
+    ]
+}

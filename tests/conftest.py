@@ -17,6 +17,21 @@ from .support import Request, Response, Serve
 _real_connect = socket.socket.connect
 
 
+@pytest.fixture(autouse=True)
+def no_request_spacing(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Send the requests to the local server without spacing them out.
+
+    Each setup sends requests in the background (stations, vigilance): spaced out,
+    they would take seconds of each test, and never end at a frozen time (freezegun
+    freezes the clock of the event loop too). Tests of the spacing set it again;
+    tests marked `live` keep it, for the real service.
+    """
+    if request.node.get_closest_marker("live") is None:
+        monkeypatch.setattr(component, "REQUEST_SPACING", 0.0)
+
+
 @pytest.fixture
 async def serve(
     monkeypatch: pytest.MonkeyPatch,

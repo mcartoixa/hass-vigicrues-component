@@ -1,0 +1,72 @@
+{
+    "CdStationHydro": "O262002001",
+    "LbStationHydro": "Verdun [HE]",
+    "LbCoursEau": "Garonne",
+    "CdStationHydroAncienRef": "0",
+    "CoordStationHydro": {
+        "CoordXStationHydro": "558617",
+        "CoordYStationHydro": "6307335"
+    },
+    "CdCommune": "82190",
+    "Evenement": [],
+    "VigilanceCrues": {
+        "StationPrevision": true,
+        "Photo": "t",
+        "ZoomInitial": "1",
+        "PereBoitEntVigiCru": {
+            "CdEntVigiCru": "25",
+            "Link": "services/bulletin.json?CdEntVigiCru=25"
+        },
+        "CruesHistoriques": [
+            {
+                "LbUsuel": "Crue du 24/06/1875",
+                "ValHauteur": 7.3,
+                "ValDebit": 0
+            },
+            {
+                "LbUsuel": "Crue du 11/01/2022",
+                "ValHauteur": 6.32,
+                "ValDebit": 0
+            },
+            {
+                "LbUsuel": "Crue du 17/02/2026",
+                "ValHauteur": 5.4,
+                "ValDebit": 2791
+            }
+        ],
+        "StationsBassin": [
+            {
+                "CdStationHydro": "O200001001",
+                "LbStationHydro": "Portet",
+                "LbCoursEau": "Garonne",
+                "idspc": "25",
+                "Link": "services/station.json?CdStationHydro=O200001001"
+            },
+            {
+                "CdStationHydro": "O200004001",
+                "LbStationHydro": "Toulouse [Pont-Neuf] [Quai de Tounis]",
+                "LbCoursEau": "Garonne",
+                "idspc": "25",
+                "Link": "services/station.json?CdStationHydro=O200004001"
+            },
+            {
+                "CdStationHydro": "O290002001",
+                "LbStationHydro": "Tres Casses",
+                "LbCoursEau": "Garonne",
+                "idspc": "25",
+                "Link": "services/station.json?CdStationHydro=O290002001"
+            }
+        ],
+        "FluxDonnees": {
+            "Observations": {
+                "Hauteurs": "services/observations.json/index.php?CdStationHydro=O262002001\u0026FormatDate=iso",
+                "Debits": "services/observations.json/index.php?CdStationHydro=O262002001\u0026FormatDate=iso\u0026GrdSerie=Q"
+            },
+            "Previsions": {
+                "Hauteurs": "services/previsions.json/index.php?CdStationHydro=O262002001\u0026FormatDate=iso",
+                "Debits": "services/previsions.json/index.php?CdStationHydro=O262002001\u0026FormatDate=iso\u0026GrdSimul=Q"
+            }
+        }
+    },
+    "VersionFlux": "Beta 0.3k"
+}

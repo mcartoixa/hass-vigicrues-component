@@ -11,6 +11,16 @@ from custom_components.vigicrues_component.config_flow import (
     STATION_SCHEMA,
 )
 from custom_components.vigicrues_component.const import DOMAIN, SUBENTRY_TYPE_STATION
+from custom_components.vigicrues_component.sensor import (
+    ATTR_COMMENTS,
+    ATTR_GENERAL_COMMENT,
+    ATTR_NEXT_UPDATE_TIME,
+    ATTR_PUBLICATION_TIME,
+    ATTR_RIVER_SECTION,
+    ATTR_RIVER_SECTION_NAME,
+    ATTR_SITUATION,
+    VIGILANCE,
+)
 
 TRANSLATIONS_PATH = Path(component.__file__).parent / "translations"
 LANGUAGES = ["en", "fr"]
@@ -106,6 +116,31 @@ async def test_sensor_texts_are_translated(hass: HomeAssistant, key: str) -> Non
     translations = await async_get_translations(hass, "en", "entity", [DOMAIN])
 
     assert translations.get(f"component.{DOMAIN}.entity.sensor.{key}")
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "name",
+        *(f"state.{level}" for level in VIGILANCE.options or ()),
+        *(
+            f"state_attributes.{attribute}.name"
+            for attribute in (
+                ATTR_RIVER_SECTION,
+                ATTR_RIVER_SECTION_NAME,
+                ATTR_COMMENTS,
+                ATTR_SITUATION,
+                ATTR_GENERAL_COMMENT,
+                ATTR_PUBLICATION_TIME,
+                ATTR_NEXT_UPDATE_TIME,
+            )
+        ),
+    ],
+)
+async def test_vigilance_texts_are_translated(hass: HomeAssistant, key: str) -> None:
+    translations = await async_get_translations(hass, "en", "entity", [DOMAIN])
+
+    assert translations.get(f"component.{DOMAIN}.entity.sensor.vigilance.{key}")
 
 
 @pytest.mark.parametrize("language", LANGUAGES)

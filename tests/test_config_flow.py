@@ -22,8 +22,11 @@ from custom_components.vigicrues_component.const import (
 
 from .support import (
     BRIMEUX,
+    BULLETIN_PATH,
     OBSERVATIONS_PATH,
+    RIVER_SECTION_PATH,
     STATION_PATH,
+    TERRITORY_RIVER_SECTIONS_PATH,
     Response,
     Serve,
     recorded,
@@ -128,7 +131,8 @@ async def _add_station(
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {CONF_STATION: code}
     )
-    await hass.async_block_till_done()
+    # A station added reloads the entry, which sends requests in the background.
+    await hass.async_block_till_done(wait_background_tasks=True)
     return result
 
 
@@ -154,10 +158,15 @@ async def test_station_flow_adds_station_with_its_name_and_river(
     assert result["title"] == "Brimeux (Canche)"
     assert result["data"] == {CONF_STATION: "E540031001"}
     assert result["unique_id"] == "E540031001"
-    # Then the entry is reloaded with the new station.
+    # Then the entry is reloaded with the new station: observations, then the
+    # river section and its vigilance.
     assert [request.path_qs for request in requests] == [
         STATION_PATH.format(code="E540031001"),
         OBSERVATIONS_PATH.format(code="E540031001"),
+        STATION_PATH.format(code="E540031001"),
+        TERRITORY_RIVER_SECTIONS_PATH.format(territory="29"),
+        RIVER_SECTION_PATH.format(section="AP16"),
+        BULLETIN_PATH.format(territory="29"),
     ]
     assert entry.state is ConfigEntryState.LOADED
     assert (
@@ -179,7 +188,7 @@ async def test_station_flow_ignores_spaces_around_code(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {CONF_STATION: "E540031001"}
     # Then the entry is reloaded with the new station.
-    assert [request.path_qs for request in requests] == [
+    assert [request.path_qs for request in requests[:2]] == [
         STATION_PATH.format(code="E540031001"),
         OBSERVATIONS_PATH.format(code="E540031001"),
     ]

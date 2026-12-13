@@ -34,13 +34,14 @@ Add each station to the integration's entry with **Add station**, by its code, e
 code ends the address of the station's page on the Vigicrues web site
 (`https://www.vigicrues.gouv.fr/station/E540031001`). The code is checked with Vigicrues.
 
-Each station is a device named after the station and its river, e.g. *Brimeux (Canche)*, with two
+Each station is a device named after the station and its river, e.g. *Brimeux (Canche)*, with these
 sensors:
 
 | Sensor | Unit | Content |
 |---|---|---|
 | Height | m | Latest water height |
 | Flow rate | m³/s | Latest flow rate. Disabled by default, as not every station measures flow rates: enable it in the sensor's settings |
+| Vigilance | | Flood vigilance level of the station's river section: green, yellow, orange or red |
 
 Their `observation_time` attribute holds the time of the observation. They are unavailable while
 Vigicrues fails, and when the latest observation is more than 6 hours old.
@@ -48,13 +49,27 @@ Vigicrues fails, and when the latest observation is more than 6 hours old.
 When Vigicrues no longer knows a station, a repair issue says so: remove the station, then add its
 replacement if Vigicrues has one.
 
-Vigilance levels and bulletins are not available yet.
+The vigilance comes from the bulletin of the river section's territory, updated every hour. Vigicrues
+does not tell the river section of a station directly: the integration looks it up when it starts, so
+the Vigilance sensor appears a moment after the other ones. Some stations are in no river section
+(e.g. stations of partners of Vigicrues): they have no Vigilance sensor. The attributes of the
+Vigilance sensor, in French as published by Vigicrues:
+
+| Attribute | Content |
+|---|---|
+| `river_section`, `river_section_name` | Code and name of the river section, e.g. `AP16`, *Canche* |
+| `comments` | Comments and forecasts on the river section, paragraphs separated by a blank line. None when no river section of the territory is in vigilance: see the general comment |
+| `situation` | Qualification of the situation in the territory. None when no river section of the territory is in vigilance |
+| `general_comment` | General comment on the territory |
+| `publication_time`, `next_update_time` | Publication time of the bulletin, and time of the next one at the latest |
+
+The texts are not kept in the history (recorder). The sensor is unavailable while Vigicrues fails.
 
 ### Options
 
 | Option | Default | Content |
 |---|---|---|
-| Observation update interval | 15 minutes (5 to 60) | How often to get the latest observations of each station. Vigicrues publishes them every 5 minutes at best |
+| Observation update interval | 15 minutes (5 to 60) | How often to get the latest observations of each station. Vigicrues publishes them every 5 minutes at best. The vigilance is updated every hour, whatever this option |
 
 The integration sends Vigicrues at most one request every 3 seconds, for all the stations together:
 with many stations, an update of every station takes longer.

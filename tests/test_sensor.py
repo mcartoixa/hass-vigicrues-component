@@ -21,11 +21,12 @@ from .support import (
     VERDUN,
     Response,
     Serve,
+    observation_requests,
     set_up_entry,
 )
 
-VERDUN_HEIGHT = "sensor.verdun_he_meuse_height"
-VERDUN_FLOW = "sensor.verdun_he_meuse_flow_rate"
+VERDUN_HEIGHT = "sensor.verdun_he_garonne_height"
+VERDUN_FLOW = "sensor.verdun_he_garonne_flow_rate"
 
 
 async def test_height_sensor_shows_latest_height_and_its_time(
@@ -40,7 +41,7 @@ async def test_height_sensor_shows_latest_height_and_its_time(
     assert state is not None
     assert state.state == str(VERDUN.latest_height)
     assert state.attributes["observation_time"] == VERDUN.latest_time
-    assert state.attributes["friendly_name"] == "Verdun [HE] (Meuse) Height"
+    assert state.attributes["friendly_name"] == "Verdun [HE] (Garonne) Height"
     assert state.attributes["unit_of_measurement"] == "m"
     assert state.attributes["device_class"] == "distance"
     assert state.attributes["state_class"] == "measurement"
@@ -157,13 +158,11 @@ async def test_flow_sensor_is_disabled_and_flows_not_requested(
     assert entity is not None
     assert entity.unique_id == "E540031001_flow"
     assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
-    assert [request.path_qs for request in requests] == [
+    assert observation_requests(requests) == [
         OBSERVATIONS_PATH.format(code="E540031001")
     ]
 
 
-# Time goes on: the request of the flows waits for the spacing to pass.
-@pytest.mark.freeze_time(tick=True)
 async def test_enabled_flow_sensor_shows_latest_flow_and_its_time(
     hass: HomeAssistant,
     serve: Serve,
@@ -185,15 +184,13 @@ async def test_enabled_flow_sensor_shows_latest_flow_and_its_time(
     assert state.attributes["device_class"] == "volume_flow_rate"
     assert state.attributes["state_class"] == "measurement"
     # Requested again with the flows when the entry is reloaded.
-    assert [request.path_qs for request in requests] == [
+    assert observation_requests(requests) == [
         OBSERVATIONS_PATH.format(code="E540031001"),
         OBSERVATIONS_PATH.format(code="E540031001"),
         FLOWS_PATH.format(code="E540031001"),
     ]
 
 
-# Time goes on: the request of the flows waits for the spacing to pass.
-@pytest.mark.freeze_time(tick=True)
 async def test_flow_sensor_is_unavailable_for_station_without_flows(
     hass: HomeAssistant,
     serve: Serve,
@@ -204,9 +201,9 @@ async def test_flow_sensor_is_unavailable_for_station_without_flows(
     await serve(VERDUN.routes)
     await set_up_entry(hass, [VERDUN.subentry])
 
-    await _enable(hass, freezer, entity_registry, "sensor.verdun_he_meuse_flow_rate")
+    await _enable(hass, freezer, entity_registry, VERDUN_FLOW)
 
-    state = hass.states.get("sensor.verdun_he_meuse_flow_rate")
+    state = hass.states.get(VERDUN_FLOW)
     assert state is not None
     assert state.state == STATE_UNAVAILABLE
     state = hass.states.get(VERDUN_HEIGHT)
@@ -214,8 +211,6 @@ async def test_flow_sensor_is_unavailable_for_station_without_flows(
     assert state.state == str(VERDUN.latest_height)
 
 
-# Time goes on: the request of the flows waits for the spacing to pass.
-@pytest.mark.freeze_time(tick=True)
 async def test_flow_failure_leaves_height_available(
     hass: HomeAssistant,
     serve: Serve,
@@ -275,8 +270,6 @@ def _logs(caplog: pytest.LogCaptureFixture) -> list[tuple[int, str]]:
     ]
 
 
-# Time goes on: the request of the flows waits for the spacing to pass.
-@pytest.mark.freeze_time(tick=True)
 async def test_flows_are_no_longer_requested_when_flow_sensor_is_disabled(
     hass: HomeAssistant,
     serve: Serve,
@@ -297,7 +290,7 @@ async def test_flows_are_no_longer_requested_when_flow_sensor_is_disabled(
     async_fire_time_changed(hass)
     await hass.async_block_till_done(wait_background_tasks=True)
 
-    assert [request.path_qs for request in requests] == [
+    assert observation_requests(requests) == [
         OBSERVATIONS_PATH.format(code="E540031001")
     ]
 
