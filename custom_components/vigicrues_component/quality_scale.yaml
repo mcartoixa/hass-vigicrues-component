@@ -18,12 +18,8 @@ rules:
     status: exempt
     comment: The integration does not provide conditions.
   docs-high-level-description: done
-  docs-installation-instructions:
-    status: todo
-    comment: README for users, with the first release.
-  docs-removal-instructions:
-    status: todo
-    comment: README for users, with the first release.
+  docs-installation-instructions: done
+  docs-removal-instructions: done
   docs-triggers:
     status: exempt
     comment: The integration does not provide triggers.
@@ -46,12 +42,10 @@ rules:
     status: exempt
     comment: The integration does not register actions.
   config-entry-unloading: done
-  docs-configuration-parameters:
-    status: todo
-    comment: README for users (observation interval).
+  docs-configuration-parameters: done
   docs-installation-parameters:
-    status: todo
-    comment: README for users (station code).
+    status: done
+    comment: The integration has none; the code of each station is documented.
   entity-unavailable: done
   integration-owner: done
   log-when-unavailable:
@@ -72,13 +66,15 @@ rules:
   discovery:
     status: exempt
     comment: A cloud service, nothing to discover.
-  docs-data-update: todo
+  docs-data-update: done
   docs-examples: todo
-  docs-known-limitations: todo
+  docs-known-limitations:
+    status: done
+    comment: Undocumented Vigicrues services, flow rates not measured everywhere, stale observations.
   docs-supported-devices:
     status: exempt
     comment: Stations are services, not physical devices.
-  docs-supported-functions: todo
+  docs-supported-functions: done
   docs-troubleshooting: todo
   docs-use-cases: todo
   dynamic-devices:

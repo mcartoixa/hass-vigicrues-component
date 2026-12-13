@@ -2,7 +2,8 @@
   "config": {
     "abort": {
       "single_instance_allowed": "Vigicrues est déjà configuré : ajoutez les stations à l'entrée existante."
-    }
+    },
+    "step": {}
   },
   "config_subentries": {
     "station": {
