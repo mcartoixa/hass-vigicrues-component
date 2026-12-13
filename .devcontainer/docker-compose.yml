@@ -3,15 +3,16 @@ services:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
-    user: mcartoixa
+    user: dev
     environment:
-      CLAUDE_CONFIG_DIR: /home/mcartoixa/.claude
+      CLAUDE_CONFIG_DIR: /home/dev/.claude
+      TZ: Europe/Paris
     volumes:
-      - workspace:/home/mcartoixa/src
-      - claude:/home/mcartoixa/.claude
-      - ${HOME:-${USERPROFILE}}/.claude/CLAUDE.md:/home/mcartoixa/.claude/CLAUDE.md:ro
-      - ..:/home/mcartoixa/mnt
-    working_dir: /home/mcartoixa/src
+      - workspace:/home/dev/src
+      - claude:/home/dev/.claude
+      - ${HOME:-${USERPROFILE}}/.claude/CLAUDE.md:/home/dev/.claude/CLAUDE.md:ro
+      - ..:/home/dev/mnt
+    working_dir: /home/dev/src
     command: /bin/sh -c "while sleep 1000; do :; done"
 volumes:
   workspace:

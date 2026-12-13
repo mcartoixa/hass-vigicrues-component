@@ -4,6 +4,7 @@ tmp/
 
 # Dependencies are resolved to their latest allowed versions on each build (no lockfile)
 uv.lock
+.devcontainer/devcontainer-lock.json
 
 # PyCharm: only the shared Ruff configuration is tracked (.idea/ may be ignored globally)
 !.idea/

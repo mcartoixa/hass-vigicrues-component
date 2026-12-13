@@ -13,7 +13,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update -qq \
 COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /uvx /usr/local/bin/
 ENV UV_LINK_MODE=copy
 
-ARG USERNAME=mcartoixa
+ARG USERNAME=dev
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
 RUN addgroup --gid $USER_GID $USERNAME \
