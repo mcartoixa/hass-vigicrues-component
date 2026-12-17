@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -33,6 +34,7 @@ from .support import (
     Request,
     Response,
     Serve,
+    maintenance_routes,
     move_time,
     observation_requests,
     recorded,
@@ -300,20 +302,35 @@ async def test_river_section_failing_does_not_affect_other_ones(
     ]
 
 
+def _rate_limit_routes(path: str) -> dict[str, Response]:
+    return {path: Response(429, "text/html", b"")}
+
+
+@pytest.mark.parametrize(
+    ("failure", "reason"),
+    [
+        pytest.param(_rate_limit_routes, "Too many requests", id="rate_limit"),
+        pytest.param(
+            maintenance_routes,
+            "Vigicrues is unavailable (redirected to its home page)",
+            id="maintenance",
+        ),
+    ],
+)
 @pytest.mark.parametrize(
     ("path", "error", "failing_state"),
     [
         pytest.param(
             STATION_PATH.format(code="E540031001"),
-            "Could not get the river section of station E540031001: Too many requests"
-            " for services/station.json",
+            "Could not get the river section of station E540031001: {reason} for"
+            " services/station.json",
             # No sensor until the river section is known.
             None,
             id="river_section",
         ),
         pytest.param(
             BULLETIN_PATH.format(territory="29"),
-            "Could not get the vigilance of river section AP16: Too many requests for"
+            "Could not get the vigilance of river section AP16: {reason} for"
             " bulletin_local/29",
             STATE_UNAVAILABLE,
             id="vigilance",
@@ -325,11 +342,13 @@ async def test_vigilance_fails_while_vigicrues_refuses_requests(
     serve: Serve,
     freezer: FrozenDateTimeFactory,
     caplog: pytest.LogCaptureFixture,
+    failure: Callable[[str], dict[str, Response]],
+    reason: str,
     path: str,
     error: str,
     failing_state: str | None,
 ) -> None:
-    routes = BRIMEUX.routes | {path: Response(429, "text/html", b"")}
+    routes = BRIMEUX.routes | failure(path)
     await serve(routes)
     entry = await set_up_entry(hass, [BRIMEUX.subentry])
 
@@ -337,7 +356,10 @@ async def test_vigilance_fails_while_vigicrues_refuses_requests(
     state = hass.states.get(BRIMEUX_VIGILANCE)
     assert (None if state is None else state.state) == failing_state
     assert _logs(caplog) == [
-        (logging.ERROR, f"Error fetching Vigicrues vigilance data: {error}")
+        (
+            logging.ERROR,
+            "Error fetching Vigicrues vigilance data: " + error.format(reason=reason),
+        )
     ]
 
     routes[path] = BRIMEUX.routes[path]

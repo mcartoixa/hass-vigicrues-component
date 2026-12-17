@@ -50,10 +50,11 @@ async def serve(
                 response = routes.get(request.path_qs, routes.get(request.path))
                 if response is None:
                     return web.Response(status=404)
+                headers = {"Content-Type": response.content_type}
+                if response.location is not None:
+                    headers["Location"] = response.location
                 return web.Response(
-                    status=response.status,
-                    body=response.body,
-                    headers={"Content-Type": response.content_type},
+                    status=response.status, body=response.body, headers=headers
                 )
 
             app = web.Application()

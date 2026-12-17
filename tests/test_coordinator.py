@@ -19,6 +19,7 @@ from .support import (
     Request,
     Response,
     Serve,
+    maintenance_routes,
     move_time,
     recorded,
     recorded_json,
@@ -92,17 +93,27 @@ async def test_changed_interval_applies_to_observations(
 
 
 @pytest.mark.parametrize(
-    ("response", "error"),
+    ("failure", "error"),
     [
         pytest.param(
-            Response(429, "text/html", b""),
+            {BRIMEUX_OBSERVATIONS: Response(429, "text/html", b"")},
             "Too many requests for services/observations.json",
             id="rate_limit",
         ),
         pytest.param(
-            Response(500, "text/html", recorded("station_unknown.html")),
+            {
+                BRIMEUX_OBSERVATIONS: Response(
+                    500, "text/html", recorded("station_unknown.html")
+                )
+            },
             "HTTP status 500 for services/observations.json",
             id="outage",
+        ),
+        pytest.param(
+            maintenance_routes(BRIMEUX_OBSERVATIONS),
+            "Vigicrues is unavailable (redirected to its home page) for"
+            " services/observations.json",
+            id="maintenance",
         ),
     ],
 )
@@ -111,7 +122,7 @@ async def test_sensor_is_unavailable_while_vigicrues_fails(
     serve: Serve,
     freezer: FrozenDateTimeFactory,
     caplog: pytest.LogCaptureFixture,
-    response: Response,
+    failure: dict[str, Response],
     error: str,
 ) -> None:
     freezer.move_to(BRIMEUX.latest_time)
@@ -119,7 +130,7 @@ async def test_sensor_is_unavailable_while_vigicrues_fails(
     await serve(routes)
     await set_up_entry(hass, [BRIMEUX.subentry])
 
-    routes[BRIMEUX_OBSERVATIONS] = response
+    routes.update(failure)
     await move_time(hass, freezer, timedelta(minutes=15))
     assert _height_state(hass) == STATE_UNAVAILABLE
     assert [

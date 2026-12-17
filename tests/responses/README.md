@@ -8,7 +8,9 @@ received, quirks included (git treats them as binary to keep their bytes, LF in 
 `station_unknown.html`: see `.gitattributes`). The service redirected (HTTP 302) the requests to `StaEntVigiCru.json` (to
 `/services/StaEntVigiCru.json`), `observations.json` and `station.json` (to
 `/services/<name>.json/index.php`), and the requests to `TronEntVigiCru.json` recorded on 2026-12-13;
-the status and content type are those of the final response.
+the status and content type are those of the final response. `maintenance.html` is the home page of
+the degraded site served during the maintenance of 2026-12-17: the service redirected (HTTP 302) all
+the requests under `/services/` and `/bulletin_local/` to it.
 
 Exception: the `_trimmed` files keep only the first 2 and the last 3 of the observations received,
 byte for byte, the rest of the body being unchanged: `observations_E540031001_Q_trimmed.json`
@@ -23,6 +25,7 @@ Vigicrues content is published under the
 | `bulletin_local_18.html` | `/bulletin_local/18` | 200 | `text/html; charset=UTF-8` | 2026-11-22 08:49 UTC |
 | `bulletin_local_25.html` | `/bulletin_local/25` | 200 | `text/html; charset=UTF-8` | 2026-11-22 08:49 UTC |
 | `bulletin_local_29.html` | `/bulletin_local/29` | 200 | `text/html; charset=UTF-8` | 2026-11-22 08:49 UTC |
+| `maintenance.html` | `/` | 200 | `text/html` | 2026-12-17 17:30 UTC |
 | `observations_E540031001.json` | `/services/observations.json?CdStationHydro=E540031001&GrdSerie=H&FormatDate=iso` | 200 | `application/json` | 2026-12-13 13:33 UTC |
 | `observations_E540031001_Q_trimmed.json` | `/services/observations.json?CdStationHydro=E540031001&GrdSerie=Q&FormatDate=iso` | 200 | `application/json` | 2026-11-21 19:06 UTC |
 | `observations_E541000401_trimmed.json` | `/services/observations.json?CdStationHydro=E541000401&GrdSerie=H&FormatDate=iso` | 200 | `application/json` | 2026-12-13 19:36 UTC |

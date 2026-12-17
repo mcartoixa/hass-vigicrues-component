@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html data-fr-theme="system">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <title>Vigcrues dégradé</title>
+
+    <link rel="stylesheet" href="./main.css">
+   </head>
+
+<body>
+<script>
+async function chargerTexte() {
+    try {
+        const response = await fetch('./ftp/message_vigilance.json');
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (!data || typeof data !== 'object') return;
+
+        if (typeof data.titre === 'string') {
+            document.getElementById('titre').textContent = data.titre;
+        }
+
+        if (typeof data.message === 'string') {
+            document.getElementById('texte').textContent = data.message;
+        }
+    } catch {
+        // Fichier absent ou invalide : on conserve le texte initial.
+    }
+}
+
+chargerTexte();
+</script>
+<header role="banner" class="fr-header" id="header-27">
+     <img src="logo.png" alt="">
+</header>
+
+<main>
+   
+        <div class="alert">
+        <span class="title" id="titre">Attention </span>
+       <span id="texte"> message de maintenance.</span>
+    </div>
+
+    <div class="mapcont">
+    <div class="bulletins bulletins-accueil">
+        <div class="bulletin">
+            <a href="ftp/spc0/bull_france.pdf" target="_blank">
+                Accéder au bulletin d'information national
+            </a>
+        </div>
+        <div class="bulletin_local">
+            <a href="./bulletins_locaux.html" target="_blank">
+                Accéder aux bulletins d'information locaux
+            </a>
+        </div>
+    </div>
+
+    <div class="map">
+        <img src="ftp/spc0/vig_app_niv1.png" alt="Carte de la vigilance aux crues">
+    </div>
+</div>
+</main>
+
+<footer class="fr-footer" role="contentinfo">
+    <span class="title">Suivez nous sur les réseaux sociaux</span>
+
+    <ul class="fr-links-group fr-links-group">
+        <li>
+            <a class="fr-link--twitter-x fr-link" title="Retrouvez nous sur X - nouvelle fenêtre" href="https://x.com/Vigicrues" target="_blank" rel="noopener">X</a>
+        </li>
+        <li>
+            <a class="fr-link--google-play fr-link" title="Retrouvez nous sur Android - nouvelle fenêtre" href="https://play.google.com/store/apps/details?id=fr.schapi.vigicrues&gl=FR" target="_blank" rel="noopener">google-play</a>
+        </li>
+        <li>
+            <a class="fr-link--app-store fr-link" title="Retrouvez nous sur iOS - nouvelle fenêtre" href="https://apps.apple.com/fr/app/vigicrues/id1637404689" target="_blank" rel="noopener">app-store</a>
+        </li>
+    </ul>
+
+</footer>
+
+</body>
+</html>

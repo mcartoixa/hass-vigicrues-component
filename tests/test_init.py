@@ -25,6 +25,7 @@ from .support import (
     Response,
     Serve,
     add_entry,
+    maintenance_routes,
     observation_requests,
     recorded,
     set_up_entry,
@@ -161,14 +162,33 @@ async def test_setup_entry_does_not_wait_for_other_stations(
     )
 
 
+@pytest.mark.parametrize(
+    ("failure", "expected_requests"),
+    [
+        pytest.param(
+            {
+                OBSERVATIONS_PATH.format(code="E540031001"): Response(
+                    429, "text/html", b""
+                )
+            },
+            [OBSERVATIONS_PATH.format(code="E540031001")],
+            id="rate_limit",
+        ),
+        pytest.param(
+            maintenance_routes(OBSERVATIONS_PATH.format(code="E540031001")),
+            # Redirected to the home page.
+            [OBSERVATIONS_PATH.format(code="E540031001"), "/"],
+            id="maintenance",
+        ),
+    ],
+)
 async def test_setup_entry_is_retried_when_vigicrues_refuses_requests(
-    hass: HomeAssistant, serve: Serve
+    hass: HomeAssistant,
+    serve: Serve,
+    failure: dict[str, Response],
+    expected_requests: list[str],
 ) -> None:
-    requests = await serve(
-        BRIMEUX.routes
-        | VERDUN.routes
-        | {OBSERVATIONS_PATH.format(code="E540031001"): Response(429, "text/html", b"")}
-    )
+    requests = await serve(BRIMEUX.routes | VERDUN.routes | failure)
     entry = add_entry(hass, [BRIMEUX.subentry, VERDUN.subentry])
 
     await hass.config_entries.async_setup(entry.entry_id)
@@ -176,9 +196,7 @@ async def test_setup_entry_is_retried_when_vigicrues_refuses_requests(
 
     assert entry.state is ConfigEntryState.SETUP_RETRY
     # The same for every station: the other ones are not tried.
-    assert [request.path_qs for request in requests] == [
-        OBSERVATIONS_PATH.format(code="E540031001")
-    ]
+    assert [request.path_qs for request in requests] == expected_requests
 
 
 def _warnings(caplog: pytest.LogCaptureFixture) -> list[tuple[int, str]]:

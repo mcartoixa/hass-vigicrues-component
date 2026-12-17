@@ -130,6 +130,18 @@ def vigilance_routes(territory: str, section: str) -> dict[str, Response]:
     }
 
 
+def maintenance_routes(*paths: str) -> dict[str, Response]:
+    """Return the recorded responses of Vigicrues under maintenance to requests.
+
+    The service redirects them to its home page, which tells that it is degraded.
+    """
+    return {
+        # To the home page of the local server: Vigicrues redirects to its own URL.
+        path: Response(302, "text/html; charset=iso-8859-1", b"", location="/")
+        for path in paths
+    } | {"/": Response(200, "text/html", recorded("maintenance.html"))}
+
+
 def observation_requests(requests: list[Request]) -> list[str]:
     """Return the path and query string of the requests of observations."""
     return [
@@ -145,6 +157,8 @@ class Response(NamedTuple):
     status: int
     content_type: str
     body: bytes
+    location: str | None = None
+    """Target of a redirection."""
 
 
 class Request(NamedTuple):
